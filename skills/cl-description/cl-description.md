@@ -105,6 +105,8 @@ reference. Determine whether to use `Bug:` or `Fixed:` from the current task.
 - **Self-Explanatory Changes:** OMIT the description body entirely if the
   subject line is sufficient to understand a trivial change. Do not add filler
   paragraphs that merely rephrase the subject line.
+- **Writing Style (Mandatory):** Follow
+  `agents/shared/skills/technical-writing/SKILL.md`.
 - **Content over Code:** Do not just list what changed. Focus on **why** it was
   necessary.
 - **Context:** When a body is necessary, describe the "Before" (the
