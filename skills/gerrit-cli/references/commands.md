@@ -41,6 +41,19 @@ ______________________________________________________________________
   This writes the unchanged structured Gerrit JSON to `--json_file`. Filtering,
   threading, and presentation are the caller's responsibility.
 
+- **Get your unpublished draft comments across all patchsets:**
+
+  ```bash
+  vpython3 agents/shared/skills/gerrit-cli/scripts/gerrit_client_wrapper.py \
+    drafts \
+    --host https://chromium-review.googlesource.com \
+    --change <change_id> \
+    --json_file <path>
+  ```
+
+  This requires authentication and writes the unchanged Gerrit JSON to
+  `--json_file`. It does not publish or modify drafts.
+
 - **Get automated check runs and findings for a patchset:**
 
   ```bash
