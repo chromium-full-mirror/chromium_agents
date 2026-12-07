@@ -107,6 +107,12 @@ reference. Determine whether to use `Bug:` or `Fixed:` from the current task.
   paragraphs that merely rephrase the subject line.
 - **Writing Style (Mandatory):** Follow
   `agents/shared/skills/technical-writing/SKILL.md`.
+- **Write for a Reader Outside the Session:** Write for an engineer who has not
+  seen this code or this session. Use full sentences. During a session, plans,
+  reports, review findings, and new identifiers often give short names to
+  things. Do not use such names as if they were established terms, and do not
+  invent new terms or hyphenated compounds; describe the concept in plain words
+  instead.
 - **Content over Code:** Do not just list what changed. Focus on **why** it was
   necessary.
 - **Context:** When a body is necessary, describe the "Before" (the
@@ -114,7 +120,11 @@ reference. Determine whether to use `Bug:` or `Fixed:` from the current task.
   can be described in a single sentence. Avoid creating dedicated "Before" and
   "After" paragraphs if that leads to the same idea repeated twice. Focus on
   high-level ideas and avoid code references, unless absolutely necessary to
-  convey the idea.
+  convey the idea. If you need to refer to a function, use its real name rather
+  than an invented phrase that stands for it.
+- **Shortening:** If the body is too long, leave out details that are visible in
+  the diff. Do not shorten it by packing several changes into compound words or
+  into one long list.
 - **Documentation Links:** Do not include any links (e.g., to design docs or
   other CLs) unless specifically requested. Use the format
   `https://crrev.com/c/NUMBER` for Gerrit CL references.
