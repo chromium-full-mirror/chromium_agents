@@ -13,8 +13,6 @@ import git_cl_helper
 
 
 class GitClHelperTest(unittest.TestCase):
-    # pylint: disable=protected-access
-
     @patch('git_cl_helper.subprocess.run')
     def test_fetch_build_error_success(self, mock_run):
         mock_run.return_value = subprocess.CompletedProcess(

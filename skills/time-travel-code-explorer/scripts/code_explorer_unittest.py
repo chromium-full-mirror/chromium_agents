@@ -4,8 +4,6 @@
 # found in the LICENSE file.
 """Unittests for code_explorer.py"""
 
-# pylint: disable=protected-access
-
 import argparse
 import contextlib
 import io

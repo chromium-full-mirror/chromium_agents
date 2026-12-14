@@ -21,9 +21,5 @@ def CheckPatchFormatted(input_api, output_api):
     )
 
 
-def CheckPylint(input_api, output_api):
-    return input_api.canned_checks.RunPylint(
-        input_api,
-        output_api,
-        version='3.2',
-    )
+def CheckRuff(input_api, output_api):
+    return input_api.canned_checks.RunRuff(input_api, output_api)

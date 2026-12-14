@@ -4,8 +4,6 @@
 # found in the LICENSE file.
 """Tests for history.py."""
 
-# pylint: disable=protected-access
-
 import datetime
 from pathlib import Path
 import unittest
