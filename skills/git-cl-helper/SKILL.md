@@ -160,13 +160,9 @@ is active.
 
 ### Getting and Replying to Comments
 
-You can use `git cl comments` to view and reply to comments on the CL.
+Use the `gerrit-cli` skill to read CL feedback; `git cl comments` omits
+automated Gerrit findings.
 
-- **View comments**: `git cl comments` Use this to list all comments on the
-  current CL.
-- **View comments in JSON format**: `git cl comments -j -` Use this to get a
-  machine-readable JSON summary of comments, which includes the comment `id`
-  (UUID).
 - **Reply to a comment**:
   `git cl comments --reply-to <UUID> -a "Your reply message"` Use this to create
   a draft response to an existing comment.
