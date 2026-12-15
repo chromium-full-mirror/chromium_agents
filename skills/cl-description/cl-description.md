@@ -67,14 +67,14 @@ update the file. Run the script from within the Chromium checkout.
 For a confirmed tag that the user agreed to store, run:
 
 ```text
-vpython3 agents/shared/skills/cl-description/scripts/history.py record-tag \
+agents/shared/skills/cl-description/scripts/history.py record-tag \
   --tag '[component]' --signals 'relevant terms and paths'
 ```
 
 For a confirmed public Chromium bug that the user agreed to store, run:
 
 ```text
-vpython3 agents/shared/skills/cl-description/scripts/history.py record-bug \
+agents/shared/skills/cl-description/scripts/history.py record-bug \
   --type public --id 123456 --signals 'relevant terms and paths' \
   --applies-when 'General feature work'
 ```

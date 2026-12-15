@@ -17,7 +17,7 @@ Use the provided Python script
 tools. Pre-requisite: Save your draft to a file in your scratch space (e.g.
 `<scratch_dir>/draft.txt`), never inside the repository working tree. Example
 usage:
-`vpython3 agents/shared/skills/cl-description/scripts/wrap_lines.py <scratch_dir>/draft.txt`
+`agents/shared/skills/cl-description/scripts/wrap_lines.py <scratch_dir>/draft.txt`
 Final output should be the code block containing the mathematically formatted
 text.
 
