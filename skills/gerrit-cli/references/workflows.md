@@ -74,3 +74,29 @@ Execute these steps in chronological order to approve and merge a Change List:
      --host https://chromium-review.googlesource.com \
      --change <change_id>
    ```
+
+## 3. Creating a Reland Workflow
+
+To create a reland matching Gerrit's **Create Reland** button (so Patchset 1 is
+identical to the original CL, retains `cherry_pick_of_change`, and avoids the
+confusing `Revert` badge created by `POST /changes/<revert-cl>/revert`):
+
+1. **Cherry-pick the original CL onto `main`**:
+   ```bash
+   vpython3 agents/shared/skills/gerrit-cli/scripts/gerrit_client_wrapper.py \
+     rawapi \
+     --host https://chromium-review.googlesource.com \
+     --method POST \
+     --path "/changes/<original_cl>/revisions/current/cherrypick" \
+     --body '{"destination": "main", "message": "Reland \"<original subject>\"\n\nThis is a reland of commit <original_sha>\n\nOriginal change'\''s description:\n> ...\n\nBug: <bug>\n"}' \
+     --json_file /tmp/reland.json
+   ```
+   Only fall back to `POST /changes/<revert_cl>/revert` if cherry-picking the
+   original CL fails.
+2. **Upload any reland fixes as Patchset 2**: Run `git fetch origin main`
+   *after* creating Patchset 1 (so `origin/main` is not behind Patchset 1's
+   parent on Gerrit's live `main`), associate your local branch with the
+   returned `_number` (`git cl issue <reland_cl>`), verify
+   `git log --oneline origin/main..HEAD` contains only your reland commit,
+   upload the fix as Patchset 2 so reviewers can diff Patchset 1..2 for just the
+   fix, and then update the description to explain what changed in the reland.

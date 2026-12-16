@@ -109,6 +109,31 @@ process more granular and flexible:
 You should select the minimal set of flags necessary for your task. For a full
 list of options, you can run `git cl upload --help`.
 
+### Relanding a Change
+
+When relanding a reverted CL, follow Chromium's two-patchset reland practice
+(`docs/contributing.md` — "Relanding a change") so reviewers can diff Patchset 1
+against Patchset 2 to inspect only the reland fix:
+
+1. **Create Patchset 1 as an exact copy of the original CL**: Prefer Gerrit's
+   **Create Reland** workflow — where the pure reland is Patchset 1 — rather
+   than uploading the original change and fix squashed into Patchset 1, and
+   rather than reverting the revert CL (which adds a confusing `Revert` badge in
+   Gerrit).
+2. **Associate your local branch with the reland CL**: Run
+   `git fetch origin main` *after* creating Patchset 1 so the local
+   `origin/main` tracking ref is at or ahead of Patchset 1's parent
+   (`FETCH_HEAD^`) — otherwise `git cl upload --squash` will diff against a
+   stale `origin/main` and fold intervening upstream commits into Patchset 2.
+   Rebase your branch onto Patchset 1's parent (or `origin/main`), verify
+   `git log --oneline origin/main..HEAD` lists only your reland commit, and link
+   the branch with `git cl issue <reland_cl_number>`.
+3. **Upload the fix as Patchset 2, then update the description**: Upload the fix
+   first with `git cl upload -t "<fix summary>"` (adding `-d` only if explicitly
+   requested) so the code changes land on Patchset 2, then update the Gerrit
+   description (`git cl description -n -`, which creates a new patchset) to
+   summarize what changed to make relanding safe.
+
 ### Starting Try Jobs
 
 After uploading a CL, you can manually start try jobs to verify your changes.
