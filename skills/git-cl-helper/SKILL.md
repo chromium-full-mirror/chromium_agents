@@ -157,6 +157,52 @@ Example:
 git cl try -b linux-rel -b win-rel
 ```
 
+#### Forcing Skipped (`ci_only`) Test Suites on Trybots
+
+If a trybot finishes with `SUCCESS` without running the target test suite:
+
+- **GN Analyze Skip**: If the CL only modifies documentation or files outside
+  the test binary's build graph, GN `analyze` skips compiling and running the
+  suite. Ensure the CL modifies a relevant source, test, or `BUILD.gn` file.
+- **`ci_only` Test Suite**: Many heavy or specialized test suites in
+  `chromium/src` (`testing/buildbot/*.json` or
+  `infra/config/generated/builders/*/*/targets/*.json`) set `"ci_only": true`,
+  causing trybots to skip them by default unless overridden by a CL description
+  footer.
+
+To force trybots to run `ci_only` suites, add the `Include-Ci-Only-Tests` git
+footer to the **last paragraph** of the Gerrit CL description (alongside `Bug:`
+and `Change-Id:`, with no blank lines separating the trailers) and re-trigger
+the trybot. The builder qualifier before `|` uses the mirrored CI
+`<ci_builder_group>:<ci_builder_name>` (not the Buildbucket try bucket), or `*`
+as a wildcard:
+
+```text
+Include-Ci-Only-Tests: <ci_builder_group>:<ci_builder_name>|<test_target_name>
+# Example for a specific mirrored CI builder and suite:
+Include-Ci-Only-Tests: chromium.android:android-14-arm64-rel|chrome_public_test_apk
+# Or wildcard all builders for a specific suite:
+Include-Ci-Only-Tests: *|<test_target_name>
+```
+
+First fetch the current remote Gerrit CL description (`git cl description -d`)
+so you do not overwrite reviewer edits or existing trailers, then update it
+non-interactively via stdin before re-running `git cl try`:
+
+```bash
+# Inspect current remote Gerrit CL description:
+git cl description -d
+
+# Update remote Gerrit CL description via stdin:
+cat << 'EOF' | git cl description -n -
+<Existing Title and Body>
+
+Bug: <bug_id>
+Include-Ci-Only-Tests: *|<test_target_name>
+Change-Id: I...
+EOF
+```
+
 ### Polling Status
 
 To poll the presubmit status of a CL, use the provided Python script
