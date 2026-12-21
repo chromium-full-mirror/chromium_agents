@@ -27,6 +27,8 @@ sounding robotic.
   referents are nearby; repeat the specific noun when needed for clarity.
 - **Lead with the point:** State the thesis, change, or problem first, then add
   supporting rationale or details.
+- **Be as concise as possible:** Do not aim for a fixed length. Let length grow
+  only with the complexity of the topic.
 
 ## Keep Natural Engineering Flow
 
